@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cosmic Harmonium</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="header">
+        <h1>Cosmic Harmonium</h1>
+        <nav>
+          <a href="index.html" target="_blank" rel="noopener">Home</a>
+          <a href="about.html" target="_blank" rel="noopener">About</a>
+          <a href="prayer.html" target="_blank" rel="noopener">Prayer</a>
+          <a href="contact.html" target="_blank" rel="noopener">Contact</a>
+        </nav>
+      </div>
+    </header>
+  </head>
+
+  <body>
+    <h1>🕯 Live Prayers🕯</h1>
+    <p>
+      Write your prayer, blessing, or intention below. It will appear instantly
+      for everyone.
+    </p>
+
+    <textarea id="prayerInput" placeholder="Type your prayer here..."></textarea
+    ><br />
+    <button id="postPrayer">Light a Candle</button>
+
+    <div class="wall" id="prayerWall"></div>
+
+    <!-- Link to Vite JS module -->
+    <script
+      type="module"
+      src="{{ url_for('static', filename='js/prayer.js') }}"
+    ></script>
+  </body>
+</html>

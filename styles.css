@@ -1,0 +1,455 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #101023;
+  font-family: 'Playfair Display', serif;
+  line-height: 1.6;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* HEADER BACKGROUND */
+header {
+  background: center/cover url('images/wormhole.jpg');
+  height: 200px;
+  display: flex;
+  align-items: center;
+  color: white;
+}
+
+/* Header */
+header .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0 50px;
+}
+
+header h1 {
+  font-size: 2rem;
+  color: #264c57;
+  margin: 0;
+}
+
+header nav {
+  display: flex;
+  gap: 0.5rem; /* space between links */
+}
+
+header nav a {
+  margin-left: 1.5rem;
+  text-decoration: none;
+  color: #264c57;
+  border-bottom: 2px solid transparent;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+header nav a:hover {
+  color: #561a43;
+  border-color: #561a43;
+}
+
+/* Artist section */
+.artist {
+  position: relative;
+  overflow: hidden;
+  max-width: 650px;
+  width: 90%;
+  margin: 0 auto;
+  padding: 0 1rem;
+  text-align: center;
+  box-sizing: border-box;
+  padding-top: 35px;
+  padding-bottom: 30px;
+}
+
+.artist h2 {
+  font-size: 45px;
+  color: #741782;
+}
+
+.artist p {
+  font-size: 1.5rem;
+  color: #741782;
+  margin-top: 0.5rem;
+}
+
+/*index Paragraph*/
+
+.paragraph {
+  padding: 30px 50px 20px;
+  border-top: 2px #6c71c4 solid;
+  display: flex;
+}
+.home-img {
+  width: 600px;
+  height: auto;
+  padding-right: 50px;
+}
+
+.paragraph p {
+  font-family: sans-serif;
+  color: #264c57;
+}
+
+/* Gallery layout */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  padding: 50px;
+  border-top: 2px #6c71c4 solid;
+}
+.gallery-item {
+  display: flex;
+  flex-direction: column;
+  height: 600px;
+  overflow: hidden;
+  border: 2px solid #6c71c4;
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: none;
+}
+
+.img-wrapper {
+  position: relative;
+  height: 750px;
+  overflow: hidden;
+}
+
+.javi-img {
+  object-position: 50% 30%;
+}
+
+.fit-img {
+  object-position: 50% 63%;
+}
+
+.button-wrapper {
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.collection-button {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font: size 1.1rem;
+  padding: 0.75rem 1.5rem;
+  color: #741782;
+  text-decoration: none;
+  border: none;
+  border-radius: 25px;
+  display: inline-block;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Modal container: hidden until an image is clicked */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  padding-top: 5vh;
+}
+
+/* Displayed image inside modal */
+.modal-content {
+  margin: auto;
+  display: block;
+  max-width: 90%;
+  max-height: 90%;
+}
+
+#modalCaption {
+  color: #fff;
+  text-align: center;
+  margin: 0.5rem auto;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  color: #f1f1f1;
+  font-size: 3rem;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.close:hover {
+  color: #bbb;
+}
+
+/* Zoom animation */
+.modal-content,
+#modalCaption {
+  animation: zoom 0.6s ease;
+}
+
+@keyframes zoom {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/*Artist Pages*/
+.gallery-artists {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+  padding: 2rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gallery-item-artists {
+  aspect-ratio: var(--ar, 4/3);
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.gallery-item-artists img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.gallery-item-artists.contain img {
+  object-fit: contain;
+}
+
+.page-note {
+  max-width: 700px;
+  margin: 2rem auto 0 auto;
+  padding: 1rem;
+  color: #6c71c4;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+/*Contact Page */
+.contact-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.contact-header-image {
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+}
+
+.contact-form {
+  grid-column: 1/ -1;
+}
+
+.contact-form fieldset {
+  border: 2px solid #6c71c4;
+  border-radius: 6px;
+  padding: 1.5rem;
+  background: #18182d;
+}
+
+.contact-form legend {
+  font-size: 1.2rem;
+  color: #cba6f7;
+  padding: 0 0.5rem;
+}
+
+.contact-form label {
+  display: block;
+  margin-top: 1rem;
+  color: #6c71c4;
+  font-weight: 500;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.6rem;
+  margin-top: 0.3rem;
+  color: #eee;
+  background: #0f0f22;
+  border: 1px solid #444;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.contact-form button {
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  background: #6c71c4;
+  color: #eee;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.contact-form button:hover {
+  background: #561a43;
+}
+
+.contact-socials {
+  text-align: center;
+  margin-top: 2rem;
+  color: #6c71c4;
+}
+
+.contact-socials a {
+  margin: 0 1rem;
+  color: #cba6f7;
+  transition: transform0.2s;
+}
+
+.contact-socials a:hover {
+  transform: scale(1.2);
+}
+
+/*Footer*/
+footer {
+  text-align: center;
+  padding: 2rem;
+  border-top: 1px solid #6c71c4;
+}
+footer p {
+  color: #6c71c4;
+}
+
+.hidden {
+  display: none;
+}
+
+/*Mobile and Tablet Screens */
+@media screen and (max-width: 768px) {
+  header .header {
+    flex-direction: column;
+    padding: 1rem;
+  }
+  header h1 {
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
+  }
+  header nav a {
+    margin-left: 0;
+    margin-right: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .artist {
+    max-width: 90%;
+    padding-top: 25px;
+    padding-bottom: 20px;
+  }
+  .artist h2 {
+    font-size: 35px;
+  }
+  .artist p {
+    font-size: 1.25rem;
+  }
+
+  .paragraph {
+    flex-direction: column;
+    padding: 20px 20px 15px;
+  }
+  .home-img {
+    width: 100%;
+    padding-right: 0;
+    margin-bottom: 15px;
+  }
+
+  .gallery {
+    padding: 30px 20px;
+    gap: 1rem;
+  }
+  .gallery-item {
+    height: 400px;
+  }
+  .img-wrapper {
+    height: 400px;
+  }
+
+  .collection-button {
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .gallery-artists {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .contact-main {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    max-width: 100%;
+    margin: 1rem auto;
+  }
+  .contact-header-image {
+    max-height: 150px;
+  }
+  .contact-form fieldset {
+    padding: 1rem;
+  }
+
+  footer {
+    padding: 1.5rem 1rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  header h1 {
+    font-size: 1.5rem;
+  }
+  header nav a {
+    font-size: 0.85rem;
+  }
+  .artist h2 {
+    font-size: 28px;
+  }
+  .artist p {
+    font-size: 1.1rem;
+  }
+  .paragraph {
+    padding: 15px 10px 10px;
+  }
+  .gallery-item {
+    height: 300px;
+  }
+  .img-wrapper {
+    height: 300px;
+  }
+  .collection-button {
+    font-size: 0.9rem;
+    padding: 0.5rem 0.75rem;
+  }
+}
